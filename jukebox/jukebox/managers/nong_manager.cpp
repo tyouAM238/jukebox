@@ -1,6 +1,7 @@
 #include "jukebox/managers/nong_manager.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -89,7 +90,20 @@ Result<Nongs*> NongManager::initSongID(SongInfoObject* obj, int id, bool robtop)
     if (!obj && robtop) { return Err("Critical. No song object for RobTop song"); }
 
     if (obj && robtop) {
+#ifdef GEODE_IS_IOS
+        // LevelTools::getAudioFileName has no iOS address in the bindings, so use the built-in track list
+        static constexpr std::array<char const*, 22> kTracks = {
+            "StereoMadness.mp3", "BackOnTrack.mp3", "Polargeist.mp3", "DryOut.mp3",
+            "BaseAfterBase.mp3", "CantLetGo.mp3", "Jumper.mp3", "TimeMachine.mp3",
+            "Cycles.mp3", "xStep.mp3", "Clutterfunk.mp3", "TheoryOfEverything.mp3",
+            "Electroman.mp3", "Clubstep.mp3", "Electrodynamix.mp3", "HexagonForce.mp3",
+            "BlastProcessing.mp3", "TheoryOfEverything2.mp3", "GeometricalDominator.mp3",
+            "Deadlocked.mp3", "Fingerdash.mp3", "Dash.mp3"
+        };
+        std::string filename = (id >= 0 && id < static_cast<int>(kTracks.size())) ? kTracks[id] : "";
+#else
         std::string filename = LevelTools::getAudioFileName(id);
+#endif
         asp::fs::Path gdDir = asp::fs::Path(CCFileUtils::sharedFileUtils()->getWritablePath2().c_str());
         std::unique_ptr<Nongs> nongs = std::make_unique<Nongs>(Nongs {
             adjusted, LocalSong {
@@ -396,7 +410,9 @@ arc::Future<std::string> NongManager::getMultiAssetSizes(
 }
 
 void NongManager::refetchDefault(const int songID) {
+#ifndef GEODE_IS_IOS
     MusicDownloadManager::sharedState()->clearSong(songID);
+#endif
     MusicDownloadManager::sharedState()->getSongInfo(songID, true);
 }
 
