@@ -31,6 +31,7 @@ std::string JBMusicDownloadManager::pathForSong(int id) {
     return active->path().value().string();
 }
 
+#ifndef GEODE_IS_IOS
 void JBMusicDownloadManager::onGetSongInfoCompleted(std::string p1, std::string p2) {
     m_fields->overrideSongInfo = true;
     MusicDownloadManager::onGetSongInfoCompleted(p1, p2);
@@ -46,6 +47,7 @@ void JBMusicDownloadManager::onGetSongInfoCompleted(std::string p1, std::string 
 
     event::GetSongInfo(songID).send(event::GetSongInfoData {songID, obj->m_songName, obj->m_artistName});
 }
+#endif
 
 SongInfoObject* JBMusicDownloadManager::getSongInfoObject(int id) {
     auto* og = MusicDownloadManager::getSongInfoObject(id);
