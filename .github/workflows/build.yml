@@ -15,7 +15,7 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-          sdk: 6.1.0
+          sdk: 6.0.0
           target: iOS
 
   package:
