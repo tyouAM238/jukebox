@@ -13,6 +13,8 @@ struct JBMusicDownloadManager : geode::Modify<JBMusicDownloadManager, MusicDownl
     };
 
     std::string pathForSong(int id);
+#ifndef GEODE_IS_IOS
     void onGetSongInfoCompleted(std::string p1, std::string p2);
+#endif
     SongInfoObject* getSongInfoObject(int id);
 };
