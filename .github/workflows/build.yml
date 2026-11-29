@@ -39,7 +39,7 @@ jobs:
         with:
           export-pdb: true
           combine: true
-          sdk: "given"
+          sdk: 6.0.0
           target: ${{ matrix.config.target }}
           ccache-variant: ccache
           build-config: ${{ matrix.config.build-type || 'Release' }}
